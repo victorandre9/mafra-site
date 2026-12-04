@@ -1793,8 +1793,8 @@ html.bolha-aberta a, html.bolha-aberta button, html.bolha-aberta button * { curs
   .pg-mapa { right: 4px !important; }
   html.modo-paginas .hero .io-card { zoom: 1.035 !important; translate: 0 28px; }
   .hero a.io-card {
-    background: linear-gradient(160deg, rgba(255, 255, 255, .62), rgba(236, 243, 251, .48)) padding-box,
-      conic-gradient(from var(--io-ang), #4f9bdc, #b9e0ff, #ffffff, #1f5fa8, #4f9bdc) border-box !important;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .62), rgba(234, 250, 241, .48)) padding-box,
+      conic-gradient(from var(--io-ang), #34d27a, #b9f0d2, #ffffff, #18a057, #34d27a) border-box !important;
     -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
   }
   .drone__roll, .drone__orb { width: 113px !important; height: 113px !important; }
