@@ -17,3 +17,4 @@
   sem o "entortar" pela velocidade da rolagem (só no celular). Mesmo tamanho (Victor não quer maior).
 - **Barra do topo justa na logo** (23/11/2026): só 3px acima e 3px abaixo da logo (computador e celular).
 - Lista do topo ("/ Diagnóstico & processos…"): +2px e negrito; texto do topo ("Entendo a rotina…") +1px e negrito; menu do topo em negrito (monitor pequeno). Bloco de texto do topo 160px mais à esquerda no computador (`translate`, o vídeo NÃO muda).
+- **Card "Fale com o Victor" no computador** (04/12/2026): 10% menor (zoom 1,035), 28px mais abaixo e translúcido (vidro com desfoque).

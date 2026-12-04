@@ -24,3 +24,4 @@
   A área de desenho do Orbe é 1,5x o quadro dele (`.drone__orb > div`, câmera fov 54,6°): o ARO girando não é cortado.
   A LUZ (`.drone__beam`) mora DENTRO de `.drone__float` (flutua, inclina e desvia junto) e nasce na PONTINHA de baixo
   (computador top 104px, celular 76px; centro 66,5px / 46px).
+- **Robô 15% menor no computador** (04/12/2026): 133 → 113 px; luz reancorada (left 56,5px, top 88px).
