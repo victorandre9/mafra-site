@@ -32,3 +32,6 @@
   cabeçalho com 90% da LARGURA DA TELA (`calc(90vw * var(--inv-zoom))`), letras maiores (h3 1,75rem, texto 1,22rem).
   Em 1366×650 o texto dos cards foi de ~8px para ~13px na tela.
 - **"Voltar ao topo"** no computador usa `__paginas.ir(0)` (a rolagem suave fica desligada no modo páginas).
+- **Menu do topo, botões do topo e âncoras no computador** (04/12/2026): usam a TROCA DE PÁGINAS (`__paginas.irPara(el)` acha a
+  1ª página do bloco que contém o destino). O voo antigo rolava a tela por conta própria e parava no MEIO da página.
+- Mapa lateral encostado na borda direita (4px) — 04/12/2026.

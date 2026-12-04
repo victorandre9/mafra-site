@@ -479,6 +479,14 @@ export function iniciarPaginas(gsap: typeof GsapT, ScrollTrigger: typeof STT, le
     lenis?.start();
   }
   // acesso para depuração/teste
-  (window as unknown as { __paginas?: unknown }).__paginas = { paradas: () => paradas, atual: () => atual, ir };
+  // menu do topo / âncoras: vai para a 1ª página do BLOCO que contém o elemento (pela posição falhava na Metodologia,
+  // que fica presa na tela — o menu "Método" caía em Serviços; Victor, 04/12/2026)
+  const irPara = (el: Element) => {
+    const g = grupos.findIndex((gr) => gr.secs.some((sec) => sec === el || sec.contains(el)));
+    const k = paradas.findIndex((p) => p.grupo === g);
+    if (k >= 0) ir(k);
+    return k >= 0;
+  };
+  (window as unknown as { __paginas?: unknown }).__paginas = { paradas: () => paradas, atual: () => atual, ir, irPara };
   return desligar;
 }
