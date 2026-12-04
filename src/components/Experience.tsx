@@ -64,6 +64,14 @@ export default function Experience() {
           // MENU DO TOPO no computador: o robô voa até o tema (pedido do Victor, 18/11/2026) —
           // 3 s no 1º tema, 4 s no 2º, 5 s no 3º… A animação mora junto do robô, mais abaixo.
           // vale no computador (menu do topo) e no celular (menu que abre no botão ☰) — pedido do Victor
+          // computador em PÁGINAS: menu do topo, botões do topo, "Voltar ao topo" e âncoras usam a TROCA DE PÁGINAS (o voo
+          // rolava a tela por conta própria e parava no MEIO da página — Victor, 04/12/2026; o robô voa junto na troca) — a rolagem suave
+          // fica desligada lá e o botão não fazia nada (Victor, 23/11/2026)
+          const pag = (window as unknown as { __paginas?: { ir: (n: number) => void; irPara: (el: Element) => boolean } }).__paginas;
+          if (pag && document.documentElement.classList.contains("modo-paginas")) {
+            if (target === 0) { pag.ir(0); return; }
+            if (pag.irPara(target as HTMLElement)) return;
+          }
           const iDesk = $$(".nav .nav__link").indexOf(a);
           let iNav = iDesk >= 0 ? iDesk : $$(".mobile-menu a").indexOf(a);
           // botões do topo ("Conversar sobre o diagnóstico", "Conhecer o método"): mesmo voo do menu,
@@ -72,16 +80,6 @@ export default function Experience() {
           if (lenis && iNav >= 0 && typeof target !== "number") {
             window.dispatchEvent(new CustomEvent("mafra:voo", { detail: { alvo: target, dur: 3 + iNav } }));
             return;
-          }
-          // computador em PÁGINAS: "Voltar ao topo" (e âncoras soltas) usam a troca de páginas — a rolagem suave
-          // fica desligada lá e o botão não fazia nada (Victor, 23/11/2026)
-          const pag = (window as unknown as { __paginas?: { paradas: () => { y: number }[]; ir: (n: number) => void } }).__paginas;
-          if (pag && document.documentElement.classList.contains("modo-paginas")) {
-            if (target === 0) { pag.ir(0); return; }
-            const y = (target as HTMLElement).getBoundingClientRect().top + window.scrollY;
-            const ps = pag.paradas();
-            let k = 0; ps.forEach((p, i) => { if (p.y <= y + 4) k = i; });
-            pag.ir(k); return;
           }
           if (lenis) lenis.scrollTo(target, { duration: 1.6 });
           else if (target === 0) window.scrollTo(0, 0);

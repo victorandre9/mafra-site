@@ -1786,3 +1786,18 @@ html.bolha-aberta a, html.bolha-aberta button, html.bolha-aberta button * { curs
 .lupa-lente .lupa-ctx { display: block !important; width: max-content !important; max-width: none !important; padding: 0 !important; margin: 0 !important;
   gap: 0 !important; min-height: 0 !important; background: none !important; border: 0 !important; transform: none !important; translate: none !important; box-shadow: none !important; }
 .lupa-lente { filter: drop-shadow(0 10px 24px rgba(13, 44, 82, .22)); }
+
+/* COMPUTADOR (Victor, 04/12/2026): mapa lateral encostado na borda; card "Fale com o Victor" 10% menor, mais abaixo e
+   translúcido (vidro); robô 15% menor (133 → 113 px, luz reancorada na pontinha de baixo) */
+@media (min-width: 761px) {
+  .pg-mapa { right: 4px !important; }
+  html.modo-paginas .hero .io-card { zoom: 1.035 !important; translate: 0 28px; }
+  .hero a.io-card {
+    background: linear-gradient(160deg, rgba(255, 255, 255, .62), rgba(236, 243, 251, .48)) padding-box,
+      conic-gradient(from var(--io-ang), #4f9bdc, #b9e0ff, #ffffff, #1f5fa8, #4f9bdc) border-box !important;
+    -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  }
+  .drone__roll, .drone__orb { width: 113px !important; height: 113px !important; }
+  .drone__beam { left: 56.5px !important; top: 88px !important; width: 145px !important; height: 230px !important; }
+  .drone__glow { left: 56.5px !important; }
+}
